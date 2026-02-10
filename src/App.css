@@ -1,0 +1,319 @@
+/* Header */
+.header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: white;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.header-content h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.header-content p {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.header-link {
+  color: white;
+  text-decoration: none;
+}
+
+.header-link:hover {
+  text-decoration: none;
+  color: white;
+}
+
+/* Home Page */
+.home-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: 25px;
+  background: var(--color-card);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-light);
+}
+
+.filter-btn.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* Tenders Grid */
+.tenders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Tender Card */
+.tender-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.tender-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  text-decoration: none;
+}
+
+.tender-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.tender-category {
+  background: #eaf2f8;
+  color: var(--color-primary);
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tender-status {
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tender-card-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.tender-card-description {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  flex-grow: 1;
+  margin-bottom: 1rem;
+}
+
+.tender-card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.75rem;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--color-text-light);
+  font-size: 1.1rem;
+  padding: 3rem;
+}
+
+/* Tender Detail Page */
+.tender-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary-light);
+  font-weight: 500;
+}
+
+.tender-detail {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.tender-detail-header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: white;
+  padding: 2rem;
+}
+
+.tender-detail-header h2 {
+  font-size: 1.5rem;
+  margin-top: 0.75rem;
+  line-height: 1.4;
+}
+
+.tender-detail-header .tender-category {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.tender-detail-header .tender-status {
+  margin-right: 0.5rem;
+}
+
+.tender-section {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tender-section:last-child {
+  border-bottom: none;
+}
+
+.tender-section h3 {
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.tender-section p {
+  line-height: 1.8;
+}
+
+/* Info Grid */
+.tender-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-item strong {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+
+.info-item span {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Contact Info */
+.contact-info p {
+  margin-bottom: 0.5rem;
+}
+
+.contact-info a {
+  color: var(--color-primary-light);
+}
+
+/* Links List */
+.links-list {
+  list-style: none;
+}
+
+.links-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.links-list li:last-child {
+  border-bottom: none;
+}
+
+.links-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.links-list a::before {
+  content: "\1F4CE";
+  font-size: 1rem;
+}
+
+/* Not Found */
+.not-found {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.not-found h2 {
+  margin-bottom: 1rem;
+  color: var(--color-text-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tenders-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tender-card-footer {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .header-content h1 {
+    font-size: 1.4rem;
+  }
+
+  .tender-detail-header {
+    padding: 1.5rem;
+  }
+
+  .tender-section {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .tender-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-page {
+    padding: 1rem;
+  }
+
+  .tender-page {
+    padding: 1rem;
+  }
+
+  .tender-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
