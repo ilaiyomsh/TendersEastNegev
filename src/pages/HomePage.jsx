@@ -1,10 +1,11 @@
 import { useState } from "react";
 import TenderCard from "../components/TenderCard";
-import tenders from "../data/tenders";
+import { useTenders } from "../context/TendersContext";
 
 const allStatuses = ["הכל", "פתוח להגשה", "בבדיקה", "נסגר"];
 
 export default function HomePage() {
+  const { tenders } = useTenders();
   const [filterStatus, setFilterStatus] = useState("הכל");
 
   const filtered =

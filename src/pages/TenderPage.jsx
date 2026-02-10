@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import tenders from "../data/tenders";
+import { useTenders } from "../context/TendersContext";
 
 const statusColors = {
   "פתוח להגשה": "#27ae60",
@@ -9,6 +9,7 @@ const statusColors = {
 
 export default function TenderPage() {
   const { id } = useParams();
+  const { tenders } = useTenders();
   const tender = tenders.find((t) => t.id === Number(id));
 
   if (!tender) {
