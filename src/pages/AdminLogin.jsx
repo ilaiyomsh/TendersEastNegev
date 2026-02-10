@@ -8,8 +8,8 @@ export default function AdminLogin() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [isSignup, setIsSignup] = useState(false);
-  const { login, signup } = useAuth();
+  const [mode, setMode] = useState("login"); // login | signup | reset
+  const { login, signup, resetPassword } = useAuth();
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
@@ -18,13 +18,21 @@ export default function AdminLogin() {
     setError("");
     setSuccess("");
 
-    if (isSignup) {
+    if (mode === "reset") {
+      const { error: resetError } = await resetPassword(email);
+      if (resetError) {
+        setError(resetError.message);
+      } else {
+        setSuccess("קישור לאיפוס סיסמה נשלח לאימייל שלך.");
+      }
+      setSubmitting(false);
+    } else if (mode === "signup") {
       const { error: signupError } = await signup(email, password);
       if (signupError) {
         setError(signupError.message);
       } else {
         setSuccess("ההרשמה הצליחה! בדוק את האימייל לאישור, או התחבר.");
-        setIsSignup(false);
+        setMode("login");
       }
       setSubmitting(false);
     } else {
@@ -38,15 +46,35 @@ export default function AdminLogin() {
     }
   }
 
+  function switchMode(newMode) {
+    setMode(newMode);
+    setError("");
+    setSuccess("");
+  }
+
+  const titles = {
+    login: "כניסת מנהל",
+    signup: "הרשמת מנהל",
+    reset: "איפוס סיסמה",
+  };
+
+  const descriptions = {
+    login: "הזן אימייל וסיסמה כדי לגשת לממשק הניהול",
+    signup: "צור חשבון חדש לניהול מכרזים",
+    reset: "הזן את האימייל שלך ונשלח לך קישור לאיפוס",
+  };
+
+  const submitLabels = {
+    login: submitting ? "מתחבר..." : "כניסה",
+    signup: submitting ? "נרשם..." : "הרשמה",
+    reset: submitting ? "שולח..." : "שלח קישור איפוס",
+  };
+
   return (
     <main className="admin-login-page">
       <form className="login-form" onSubmit={handleSubmit}>
-        <h2>{isSignup ? "הרשמת מנהל" : "כניסת מנהל"}</h2>
-        <p>
-          {isSignup
-            ? "צור חשבון חדש לניהול מכרזים"
-            : "הזן אימייל וסיסמה כדי לגשת לממשק הניהול"}
-        </p>
+        <h2>{titles[mode]}</h2>
+        <p>{descriptions[mode]}</p>
         <input
           type="email"
           value={email}
@@ -59,39 +87,46 @@ export default function AdminLogin() {
           required
           dir="ltr"
         />
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => {
-            setPassword(e.target.value);
-            setError("");
-          }}
-          placeholder="סיסמה (לפחות 6 תווים)"
-          minLength={6}
-          required
-        />
+        {mode !== "reset" && (
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setError("");
+            }}
+            placeholder="סיסמה (לפחות 6 תווים)"
+            minLength={6}
+            required
+          />
+        )}
         {error && <span className="login-error">{error}</span>}
         {success && <span className="login-success">{success}</span>}
         <button type="submit" disabled={submitting}>
-          {submitting
-            ? isSignup
-              ? "נרשם..."
-              : "מתחבר..."
-            : isSignup
-              ? "הרשמה"
-              : "כניסה"}
+          {submitLabels[mode]}
         </button>
-        <button
-          type="button"
-          className="toggle-auth-btn"
-          onClick={() => {
-            setIsSignup(!isSignup);
-            setError("");
-            setSuccess("");
-          }}
-        >
-          {isSignup ? "יש לך חשבון? התחבר" : "אין לך חשבון? הירשם"}
-        </button>
+        <div className="auth-links">
+          {mode === "login" && (
+            <>
+              <button type="button" className="toggle-auth-btn" onClick={() => switchMode("signup")}>
+                אין לך חשבון? הירשם
+              </button>
+              <button type="button" className="toggle-auth-btn" onClick={() => switchMode("reset")}>
+                שכחת סיסמה?
+              </button>
+            </>
+          )}
+          {mode === "signup" && (
+            <button type="button" className="toggle-auth-btn" onClick={() => switchMode("login")}>
+              יש לך חשבון? התחבר
+            </button>
+          )}
+          {mode === "reset" && (
+            <button type="button" className="toggle-auth-btn" onClick={() => switchMode("login")}>
+              חזרה לכניסה
+            </button>
+          )}
+        </div>
       </form>
     </main>
   );

@@ -38,13 +38,20 @@ export function AuthProvider({ children }) {
     return { error };
   }
 
+  async function resetPassword(email) {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/admin/login`,
+    });
+    return { error };
+  }
+
   async function logout() {
     await supabase.auth.signOut();
   }
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: !!user, loading, login, signup, logout }}
+      value={{ user, isAuthenticated: !!user, loading, login, signup, resetPassword, logout }}
     >
       {children}
     </AuthContext.Provider>
