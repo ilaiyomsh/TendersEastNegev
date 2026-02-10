@@ -5,7 +5,7 @@ import { useTenders } from "../context/TendersContext";
 const allStatuses = ["הכל", "פתוח להגשה", "בבדיקה", "נסגר"];
 
 export default function HomePage() {
-  const { tenders } = useTenders();
+  const { tenders, loading } = useTenders();
   const [filterStatus, setFilterStatus] = useState("הכל");
 
   const filtered =
@@ -27,14 +27,18 @@ export default function HomePage() {
         ))}
       </section>
 
-      <section className="tenders-grid">
-        {filtered.map((tender) => (
-          <TenderCard key={tender.id} tender={tender} />
-        ))}
-        {filtered.length === 0 && (
-          <p className="no-results">לא נמצאו מכרזים בסטטוס זה</p>
-        )}
-      </section>
+      {loading ? (
+        <p className="no-results">טוען מכרזים...</p>
+      ) : (
+        <section className="tenders-grid">
+          {filtered.map((tender) => (
+            <TenderCard key={tender.id} tender={tender} />
+          ))}
+          {filtered.length === 0 && (
+            <p className="no-results">לא נמצאו מכרזים בסטטוס זה</p>
+          )}
+        </section>
+      )}
     </main>
   );
 }

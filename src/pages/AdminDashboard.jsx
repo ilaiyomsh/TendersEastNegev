@@ -13,14 +13,14 @@ export default function AdminDashboard() {
   const { logout } = useAuth();
   const navigate = useNavigate();
 
-  function handleDelete(id, title) {
+  async function handleDelete(id, title) {
     if (window.confirm(`למחוק את המכרז "${title}"?`)) {
-      deleteTender(id);
+      await deleteTender(id);
     }
   }
 
-  function handleLogout() {
-    logout();
+  async function handleLogout() {
+    await logout();
     navigate("/");
   }
 

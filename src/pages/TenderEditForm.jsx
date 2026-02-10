@@ -29,6 +29,7 @@ export default function TenderEditForm() {
   const [form, setForm] = useState(existing || emptyTender);
   const [newLinkLabel, setNewLinkLabel] = useState("");
   const [newLinkUrl, setNewLinkUrl] = useState("");
+  const [saving, setSaving] = useState(false);
 
   if (!isNew && !existing) {
     return (
@@ -65,13 +66,16 @@ export default function TenderEditForm() {
     }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setSaving(true);
+
     if (isNew) {
-      addTender(form);
+      await addTender(form);
     } else {
-      updateTender(Number(id), form);
+      await updateTender(Number(id), form);
     }
+
     navigate("/admin");
   }
 
@@ -241,8 +245,12 @@ export default function TenderEditForm() {
         </div>
 
         <div className="form-actions">
-          <button type="submit" className="btn btn-primary">
-            {isNew ? "צור מכרז" : "שמור שינויים"}
+          <button type="submit" className="btn btn-primary" disabled={saving}>
+            {saving
+              ? "שומר..."
+              : isNew
+                ? "צור מכרז"
+                : "שמור שינויים"}
           </button>
           <Link to="/admin" className="btn btn-secondary">
             ביטול

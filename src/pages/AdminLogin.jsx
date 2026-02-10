@@ -3,18 +3,25 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function AdminLogin() {
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (login(password)) {
-      navigate("/admin");
+    setSubmitting(true);
+    setError("");
+
+    const { error: authError } = await login(email, password);
+
+    if (authError) {
+      setError("אימייל או סיסמה שגויים");
+      setSubmitting(false);
     } else {
-      setError("סיסמה שגויה");
-      setPassword("");
+      navigate("/admin");
     }
   }
 
@@ -22,7 +29,19 @@ export default function AdminLogin() {
     <main className="admin-login-page">
       <form className="login-form" onSubmit={handleSubmit}>
         <h2>כניסת מנהל</h2>
-        <p>הזן סיסמה כדי לגשת לממשק הניהול</p>
+        <p>הזן אימייל וסיסמה כדי לגשת לממשק הניהול</p>
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            setError("");
+          }}
+          placeholder="אימייל"
+          autoFocus
+          required
+          dir="ltr"
+        />
         <input
           type="password"
           value={password}
@@ -31,10 +50,12 @@ export default function AdminLogin() {
             setError("");
           }}
           placeholder="סיסמה"
-          autoFocus
+          required
         />
         {error && <span className="login-error">{error}</span>}
-        <button type="submit">כניסה</button>
+        <button type="submit" disabled={submitting}>
+          {submitting ? "מתחבר..." : "כניסה"}
+        </button>
       </form>
     </main>
   );
