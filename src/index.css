@@ -29,6 +29,9 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   direction: rtl;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
 }
 
 a {
