@@ -8,8 +8,8 @@ export default function AdminLogin() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [mode, setMode] = useState("login"); // login | signup | reset | newPassword
-  const { login, signup, resetPassword, updatePassword, passwordRecovery } = useAuth();
+  const [mode, setMode] = useState("login"); // login | reset | newPassword
+  const { login, resetPassword, updatePassword, passwordRecovery } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -41,19 +41,10 @@ export default function AdminLogin() {
         setSuccess("קישור לאיפוס סיסמה נשלח לאימייל שלך.");
       }
       setSubmitting(false);
-    } else if (mode === "signup") {
-      const { error: signupError } = await signup(email, password);
-      if (signupError) {
-        setError(signupError.message);
-      } else {
-        setSuccess("ההרשמה הצליחה! בדוק את האימייל לאישור, או התחבר.");
-        setMode("login");
-      }
-      setSubmitting(false);
     } else {
       const { error: authError } = await login(email, password);
       if (authError) {
-        setError("אימייל או סיסמה שגויים");
+        setError(authError.message || "אימייל או סיסמה שגויים");
         setSubmitting(false);
       } else {
         navigate("/admin");
@@ -69,21 +60,18 @@ export default function AdminLogin() {
 
   const titles = {
     login: "כניסת מנהל",
-    signup: "הרשמת מנהל",
     reset: "איפוס סיסמה",
     newPassword: "סיסמה חדשה",
   };
 
   const descriptions = {
     login: "הזן אימייל וסיסמה כדי לגשת לממשק הניהול",
-    signup: "צור חשבון חדש לניהול מכרזים",
     reset: "הזן את האימייל שלך ונשלח לך קישור לאיפוס",
     newPassword: "הזן את הסיסמה החדשה שלך",
   };
 
   const submitLabels = {
     login: submitting ? "מתחבר..." : "כניסה",
-    signup: submitting ? "נרשם..." : "הרשמה",
     reset: submitting ? "שולח..." : "שלח קישור איפוס",
     newPassword: submitting ? "מעדכן..." : "עדכן סיסמה",
   };
@@ -93,7 +81,7 @@ export default function AdminLogin() {
       <form className="login-form" onSubmit={handleSubmit}>
         <h2>{titles[mode]}</h2>
         <p>{descriptions[mode]}</p>
-        {mode !== "newPassword" && mode !== "reset" && (
+        {(mode === "login" || mode === "reset") && (
           <input
             type="email"
             value={email}
@@ -107,21 +95,7 @@ export default function AdminLogin() {
             dir="ltr"
           />
         )}
-        {mode === "reset" && (
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setError("");
-            }}
-            placeholder="אימייל"
-            autoFocus
-            required
-            dir="ltr"
-          />
-        )}
-        {(mode === "login" || mode === "signup") && (
+        {mode === "login" && (
           <input
             type="password"
             value={password}
@@ -129,7 +103,7 @@ export default function AdminLogin() {
               setPassword(e.target.value);
               setError("");
             }}
-            placeholder="סיסמה (לפחות 6 תווים)"
+            placeholder="סיסמה"
             minLength={6}
             required
           />
@@ -156,18 +130,8 @@ export default function AdminLogin() {
         {mode !== "newPassword" && (
           <div className="auth-links">
             {mode === "login" && (
-              <>
-                <button type="button" className="toggle-auth-btn" onClick={() => switchMode("signup")}>
-                  אין לך חשבון? הירשם
-                </button>
-                <button type="button" className="toggle-auth-btn" onClick={() => switchMode("reset")}>
-                  שכחת סיסמה?
-                </button>
-              </>
-            )}
-            {mode === "signup" && (
-              <button type="button" className="toggle-auth-btn" onClick={() => switchMode("login")}>
-                יש לך חשבון? התחבר
+              <button type="button" className="toggle-auth-btn" onClick={() => switchMode("reset")}>
+                שכחת סיסמה?
               </button>
             )}
             {mode === "reset" && (

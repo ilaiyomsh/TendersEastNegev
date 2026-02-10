@@ -5,19 +5,45 @@ const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [passwordRecovery, setPasswordRecovery] = useState(false);
 
+  async function checkAdmin(email) {
+    if (!email) {
+      setIsAdmin(false);
+      return false;
+    }
+    const { data } = await supabase
+      .from("allowed_admins")
+      .select("email")
+      .eq("email", email)
+      .maybeSingle();
+    const admin = !!data;
+    setIsAdmin(admin);
+    return admin;
+  }
+
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      const currentUser = session?.user ?? null;
+      setUser(currentUser);
+      if (currentUser) {
+        await checkAdmin(currentUser.email);
+      }
       setLoading(false);
     });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user ?? null);
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      const currentUser = session?.user ?? null;
+      setUser(currentUser);
+      if (currentUser) {
+        await checkAdmin(currentUser.email);
+      } else {
+        setIsAdmin(false);
+      }
       if (event === "PASSWORD_RECOVERY") {
         setPasswordRecovery(true);
       }
@@ -31,14 +57,13 @@ export function AuthProvider({ children }) {
       email,
       password,
     });
-    return { error };
-  }
-
-  async function signup(email, password) {
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-    });
+    if (!error) {
+      const admin = await checkAdmin(email);
+      if (!admin) {
+        await supabase.auth.signOut();
+        return { error: { message: "אין לך הרשאת מנהל" } };
+      }
+    }
     return { error };
   }
 
@@ -65,7 +90,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: !!user, loading, passwordRecovery, login, signup, resetPassword, updatePassword, logout }}
+      value={{ user, isAdmin, isAuthenticated: !!user && isAdmin, loading, passwordRecovery, login, resetPassword, updatePassword, logout }}
     >
       {children}
     </AuthContext.Provider>
