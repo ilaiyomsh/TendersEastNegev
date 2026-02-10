@@ -30,13 +30,21 @@ export function AuthProvider({ children }) {
     return { error };
   }
 
+  async function signup(email, password) {
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+    });
+    return { error };
+  }
+
   async function logout() {
     await supabase.auth.signOut();
   }
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: !!user, loading, login, logout }}
+      value={{ user, isAuthenticated: !!user, loading, login, signup, logout }}
     >
       {children}
     </AuthContext.Provider>
